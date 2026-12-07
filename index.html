@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#F7F5ED">
+<title>Сервисный центр — маршрут мастера · РО 3.3</title>
+<style>
+  :root{
+    --bg:#F7F5ED;--card:#FFFFFF;--ink:#1F2937;--ink-2:#4B5563;--muted:#8A8577;
+    --line:#E7E0D0;--teal:#4FB3A6;--teal-dark:#2F8E83;--amber:#EAB464;--coral:#E0705A;
+    --r-lg:16px;--r-md:12px;--sh:0 1px 2px rgba(31,41,55,.05), 0 12px 32px rgba(31,41,55,.07);
+    --sh-sm:0 1px 2px rgba(31,41,55,.07);--ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Inter,Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 92% -8%, rgba(234,180,100,.20), transparent 45%),
+      radial-gradient(circle at -10% 106%, rgba(79,179,166,.16), transparent 46%),
+      radial-gradient(rgba(31,41,55,.055) 1px, transparent 1px);
+    background-size:auto, auto, 18px 18px;
+  }
+  .app{max-width:800px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:18px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:650;white-space:nowrap}
+  .brand .dots{display:flex;gap:3px}
+  .brand .dots i{width:7px;height:7px;border-radius:50%;display:block}
+  .kicker{font-size:12.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-dark)}
+  h1{margin:10px 0 8px;font-size:clamp(27px,7.2vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:750}
+  .lead{color:var(--ink-2);font-size:16.5px;max-width:60ch}
+  .total{display:flex;align-items:center;gap:14px;margin-top:16px}
+  .total__bar{flex:1;height:10px;border-radius:99px;background:#E9E3D5;overflow:hidden}
+  .total__fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .6s var(--ease)}
+  .total__text{font-size:13.5px;color:var(--muted);white-space:nowrap}
+  .route{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .stage{
+    display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;
+    padding:14px 16px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r-lg);box-shadow:var(--sh-sm);text-decoration:none;color:inherit;
+    transition:transform .18s var(--ease), box-shadow .18s var(--ease);
+  }
+  a.stage:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+  .stage__num{
+    width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+    font-weight:800;font-size:20px;background:#F3EEE0;color:#9A9280;
+  }
+  .stage.is-done .stage__num{background:#E4F2EE;color:var(--teal-dark)}
+  .stage.is-open .stage__num{background:#1F2937;color:#fff}
+  .stage__title{font-weight:650;line-height:1.3}
+  .stage__meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .stage__right{text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .stage__right b{color:var(--teal-dark)}
+  .stage.is-soon{opacity:.55}
+  .bar{height:6px;border-radius:99px;background:#EFE9DA;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px}
+  .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+  @media (min-width:768px){
+    .app{padding:32px 24px 36px}
+    h1{font-size:42px}
+    .route{gap:12px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="brand">
+    <span class="dots"><i style="background:#4FB3A6"></i><i style="background:#EAB464"></i><i style="background:#E0705A"></i></span>
+    <span>Сервисный центр «Цифровая техника»</span>
+  </header>
+
+  <section>
+    <p class="kicker">РО 3.3 · 8 этапов · 84 темы</p>
+    <h1>Маршрут мастера</h1>
+    <p class="lead">
+      Восемь этапов ремонтной практики: от рабочего места и измерений до сенсорных модулей.
+      На каждом этапе — доводы оппонента, схемы узлов и разбор ответов. Этапы открываются по порядку,
+      прогресс сохраняется на этом устройстве.
+    </p>
+    <div class="total">
+      <div class="total__bar"><div class="total__fill" id="totalFill"></div></div>
+      <span class="total__text" id="totalText">0 из 84</span>
+    </div>
+  </section>
+
+  <nav class="route" id="route"></nav>
+
+  <p class="foot">ПМ 3 · РО 3.3 · работает офлайн · прогресс хранится в браузере</p>
+</div>
+
+<script>
+const STAGES = [
+  { n: 1, ready: true,  topics: 10, title: "Основы диагностики и ремонта РЭА",
+    desc: "рабочее место, мультиметр, осциллограф, поиск неисправностей, ИВЭП" },
+  { n: 2, ready: false, topics: 10, title: "Цифровые устройства обработки сигнала",
+    desc: "SoC, память, шины I²C/SPI/UART, прошивки" },
+  { n: 3, ready: false, topics: 10, title: "Устройства отображения",
+    desc: "LCD и OLED, подсветка, тачскрин, звук" },
+  { n: 4, ready: false, topics: 10, title: "Системы питания и управления",
+    desc: "ИИП, PFC, обратная связь, микроконтроллер" },
+  { n: 5, ready: false, topics: 10, title: "Модули связи и сетевые интерфейсы",
+    desc: "Wi-Fi, Bluetooth, Ethernet, 4G/LTE, антенны" },
+  { n: 6, ready: false, topics: 10, title: "Монтаж микросхем и печатные платы",
+    desc: "SMD и BGA, паяльные станции, дорожки, микротрещины" },
+  { n: 7, ready: false, topics: 10, title: "Высокочастотные тракты DVB-T2 и DVB-S2",
+    desc: "тюнеры, LNB, анализатор спектра, помехи" },
+  { n: 8, ready: false, topics: 14, title: "Сенсорные модули и подсветка",
+    desc: "P-CAP, OCA-склейка, LED-линейки, OLED, герметизация" }
+];
+
+function load(n) {
+  try { return JSON.parse(localStorage.getItem("ro33:r" + n) || "null"); } catch (e) { return null; }
+}
+
+const route = document.getElementById("route");
+let doneTotal = 0;
+
+STAGES.forEach((s) => {
+  const res = load(s.n);
+  const done = res && res.total ? Math.min(res.score, res.total) : 0;
+  doneTotal += done;
+
+  const a = document.createElement(s.ready ? "a" : "div");
+  a.className = "stage"
+    + (done >= s.topics ? " is-done" : "")
+    + (s.ready && done < s.topics ? " is-open" : "")
+    + (s.ready ? "" : " is-soon");
+  if (s.ready) a.href = "r" + s.n + "/";
+
+  const right = s.ready
+    ? (done ? `<b>${done} из ${s.topics}</b><div class="bar"><i style="width:${Math.round(done / s.topics * 100)}%"></i></div>` : "начать →")
+    : "готовится";
+
+  a.innerHTML = `
+    <span class="stage__num">${s.n}</span>
+    <span>
+      <span class="stage__title">${s.title}</span>
+      <div class="stage__meta">${s.desc}</div>
+    </span>
+    <span class="stage__right">${right}</span>`;
+
+  route.appendChild(a);
+});
+
+const total = STAGES.reduce((acc, s) => acc + s.topics, 0);
+document.getElementById("totalText").textContent = doneTotal + " из " + total;
+document.getElementById("totalFill").style.width = Math.round(doneTotal / total * 100) + "%";
+</script>
+</body>
+</html>
